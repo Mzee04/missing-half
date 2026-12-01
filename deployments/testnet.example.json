@@ -1,0 +1,18 @@
+{
+  "network": "pending — not yet broadcast",
+  "originChain": { "name": "Base Sepolia", "chainId": 84532, "explorer": "https://sepolia.basescan.org" },
+  "reactiveChain": { "name": "Reactive Lasna", "chainId": 5318007, "explorer": "https://lasna.reactscan.net" },
+  "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+  "contracts": {
+    "ExperimentOrigin": { "address": "", "tx": "" },
+    "MissingHalfReactive": { "address": "", "tx": "" },
+    "ExperimentGuardCallback": { "address": "", "tx": "" }
+  },
+  "demo": {
+    "experimentId": null,
+    "openTx": "",
+    "assignmentTxs": [],
+    "callbackTx": "",
+    "freezeTx": ""
+  }
+}

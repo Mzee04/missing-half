@@ -1,0 +1,16 @@
+# Build artifacts
+out/
+cache/
+broadcast/
+node_modules/
+web/dist/
+web/.vercel
+.vercel
+
+# Secrets — never commit
+.env
+.env.local
+.testnet-wallet.json
+
+# OS
+.DS_Store
