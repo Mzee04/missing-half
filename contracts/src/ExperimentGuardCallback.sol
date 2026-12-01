@@ -6,9 +6,12 @@ import {IPayable} from "@reactive/src/interfaces/IPayable.sol";
 import {ExperimentOrigin} from "./ExperimentOrigin.sol";
 
 /// @title Destination-chain callback receiver that freezes a broken experiment.
-/// @notice Inherits Reactive Omni `AbstractCallback`. The callback proxy (service
-///         provider) AND the authorized reactive contract must both check out —
-///         this is the current Omni auth pattern (not the legacy `rvmIdOnly`).
+/// @notice Inherits Reactive Omni `AbstractCallback`; every callback must come from
+///         the callback proxy (`onlyServiceProvider`) AND carry the authorized reactive
+///         contract as its injected first argument (`onlyCallbackSender`).
+/// @dev `freezeExperiment` is idempotent. A retried callback for an already-frozen
+///      experiment changes no state but asks the origin to re-emit `ExperimentFrozen`,
+///      so the reactive contract can still move FreezeRequested → FreezeConfirmed.
 contract ExperimentGuardCallback is AbstractCallback {
     error ZeroAddress();
 
@@ -16,6 +19,7 @@ contract ExperimentGuardCallback is AbstractCallback {
         uint256 indexed experimentId, uint256 chi2e6, uint64 total, uint8 fallbackArm, uint8 sigLevel
     );
     event FallbackArmed(uint256 indexed experimentId, uint8 fallbackArm);
+    event FreezeReaffirmed(uint256 indexed experimentId);
 
     ExperimentOrigin public immutable origin;
 
@@ -30,14 +34,9 @@ contract ExperimentGuardCallback is AbstractCallback {
 
     mapping(uint256 => FreezeRecord) public freezes;
 
-    /// @param callbackProxy_ Official destination-chain callback proxy
-    ///        (Base Sepolia: 0x476F44b11F5C942c58f4c8E3d0300E5710743585).
-    /// @param callbackSender_ Address of `MissingHalfReactive` on Lasna.
-    /// @param origin_ Experiment origin on this destination chain (may be the same
-    ///        deployment the assignments came from).
     constructor(IPayable callbackProxy_, address callbackSender_, address origin_)
-        AbstractCallback(callbackProxy_, callbackSender_)
         payable
+        AbstractCallback(callbackProxy_, callbackSender_)
     {
         if (origin_ == address(0)) revert ZeroAddress();
         origin = ExperimentOrigin(origin_);
@@ -48,8 +47,8 @@ contract ExperimentGuardCallback is AbstractCallback {
         _coverDebt();
     }
 
-    /// @notice Reactive callback entry point. The network overwrites the first
-    ///         `address` argument with the calling reactive contract's address.
+    /// @notice Reactive callback entry point. The network overwrites `reactive_` with the
+    ///         calling reactive contract's address.
     function freezeExperiment(
         address reactive_,
         uint256 experimentId,
@@ -59,8 +58,11 @@ contract ExperimentGuardCallback is AbstractCallback {
         uint8 sigLevel
     ) external onlyServiceProvider onlyCallbackSender(reactive_) {
         FreezeRecord storage rec = freezes[experimentId];
-        if (rec.frozen) return; // idempotent — one-shot freeze
-
+        if (rec.frozen) {
+            emit FreezeReaffirmed(experimentId);
+            origin.applyFreeze(experimentId, rec.chi2e6, rec.total, rec.fallbackArm, rec.sigLevel);
+            return;
+        }
         rec.frozen = true;
         rec.fallbackArm = fallbackArm;
         rec.sigLevel = sigLevel;
@@ -70,12 +72,10 @@ contract ExperimentGuardCallback is AbstractCallback {
 
         emit ExperimentFrozen(experimentId, chi2e6, total, fallbackArm, sigLevel);
         emit FallbackArmed(experimentId, fallbackArm);
-
         origin.applyFreeze(experimentId, chi2e6, total, fallbackArm, sigLevel);
     }
 
-    /// @notice Safe routing helper: if the experiment is frozen, always return the
-    ///         fallback arm; otherwise return the caller's preferred arm.
+    /// @notice Safe routing: frozen experiments always serve the fallback arm.
     function route(uint256 experimentId, uint8 preferredArm) external view returns (uint8 arm, bool frozen) {
         FreezeRecord storage rec = freezes[experimentId];
         if (rec.frozen) return (rec.fallbackArm, true);

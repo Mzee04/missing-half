@@ -23,7 +23,11 @@ contract MockSystem {
         subscriptions.push(Sub(chainId_, contract_, t0, t1, t2, t3));
     }
 
-    function unsubscribe(uint256, address, uint256, uint256, uint256, uint256) external {}
+    uint256 public unsubscribeCount;
+
+    function unsubscribe(uint256, address, uint256, uint256, uint256, uint256) external {
+        ++unsubscribeCount;
+    }
 
     function requestCallbackV_1_0(ISystemContract.CallbackConfiguration_V_1_0 calldata config_) external {
         lastCallback = config_;

@@ -1,10 +1,14 @@
 {
-  "status": "live-testnet",
-  "verifiedAt": "2026-12-01T19:56:05+01:00",
-  "note": "Full origin \u2192 Lasna react() \u2192 Base Sepolia callback loop verified on-chain. Experiment 1 is frozen with \u03c7\u00b2 = 11.571428 (11_571_428) at N=28, p < 0.001. No mainnet transactions.",
+  "status": "live-verified",
+  "verifiedAt": "2026-12-01T21:02:51+01:00",
+  "note": "Fresh v2 deployment (reporter auth, unique subjects, sequence dedupe, alpha-spending checkpoints, three-state callback lifecycle, fee-router consumer). Experiment #1 froze at checkpoint j=0 (N=20, 18/2, χ²=12.800000, p<0.001 family-wise); Lasna moved FreezeRequested → FreezeConfirmed; quoteFee(1,1) went 10 bps → 30 bps fallback. Experiment #2 (10/10) stays Monitoring. Testnets only.",
   "wallet": {
     "address": "0x5A78082D645A75A9654298a349b7C2C3d411deF8",
-    "role": "throwaway testnet deployer"
+    "role": "throwaway testnet deployer / owner"
+  },
+  "reporter": {
+    "address": "0x7b1a71d8a614bCAe323598b405235f4e74cfFaE3",
+    "role": "authorized assignment reporter (setReporter)"
   },
   "originChain": {
     "name": "Base Sepolia",
@@ -22,262 +26,212 @@
   "systemContract": "0x8888888888888888888888888888888888888888",
   "contracts": {
     "ExperimentOrigin": {
-      "address": "0xe4c555d7932EDdb9b313c280324528D374Eb817E",
-      "tx": "0xb2e98bcde8bb93d3fe60a95cf4b435d59f53f7ad40ef8f2da5b7c71e8fba4ba0",
-      "block": 66146669,
-      "explorer": "https://sepolia.basescan.org/address/0xe4c555d7932EDdb9b313c280324528D374Eb817E",
-      "txExplorer": "https://sepolia.basescan.org/tx/0xb2e98bcde8bb93d3fe60a95cf4b435d59f53f7ad40ef8f2da5b7c71e8fba4ba0"
+      "address": "0x95A0cE1D6AbE0152e47Dd1887be2A4d4C8B41876",
+      "tx": "0x100c2de03799dddd0da7e6bbe1a629e217457a20c9c193e26c88bbc2898bdbfd",
+      "explorer": "https://sepolia.basescan.org/address/0x95A0cE1D6AbE0152e47Dd1887be2A4d4C8B41876",
+      "txExplorer": "https://sepolia.basescan.org/tx/0x100c2de03799dddd0da7e6bbe1a629e217457a20c9c193e26c88bbc2898bdbfd",
+      "sourcify": "exact_match"
     },
     "MissingHalfReactive": {
-      "address": "0x659F3dB5693047BA82a6321b9f47a5E033B7FbE9",
-      "tx": "0xd3c0a45adb8fdb8da76174e715c60fbbf701a95a9016483fa1d606353cb36971",
-      "block": 9716197,
-      "explorer": "https://lasna.reactscan.net/address/0x659F3dB5693047BA82a6321b9f47a5E033B7FbE9",
-      "txExplorer": "https://lasna.reactscan.net/tx/0xd3c0a45adb8fdb8da76174e715c60fbbf701a95a9016483fa1d606353cb36971",
-      "fundedWith": "1 lREACT"
+      "address": "0x7E3B53b04A577EF734e1C7d05232db63C23b4CAc",
+      "tx": "0xc67e8ce314a47d7fa4bceee8a05f27b042ac5a097c9d0afca7bfc19d75998e8a",
+      "explorer": "https://lasna.reactscan.net/address/0x7E3B53b04A577EF734e1C7d05232db63C23b4CAc",
+      "txExplorer": "https://lasna.reactscan.net/tx/0xc67e8ce314a47d7fa4bceee8a05f27b042ac5a097c9d0afca7bfc19d75998e8a",
+      "sourcify": "exact_match",
+      "fundedWith": "2 lREACT",
+      "constructor": {
+        "originChainId": 84532,
+        "destChainId": 84532,
+        "callbackGasLimit": 400000,
+        "retryCooldown": 10
+      }
     },
     "ExperimentGuardCallback": {
-      "address": "0x67fAaa3264763fC3b699d8d3BE64fEF28621c7f7",
-      "tx": "0x891b30c0fc91f38297b050ca1e92fe6d285b6433ddd6e4423a695ca7795cc71c",
-      "block": 66146848,
-      "explorer": "https://sepolia.basescan.org/address/0x67fAaa3264763fC3b699d8d3BE64fEF28621c7f7",
-      "txExplorer": "https://sepolia.basescan.org/tx/0x891b30c0fc91f38297b050ca1e92fe6d285b6433ddd6e4423a695ca7795cc71c",
+      "address": "0xe43EA190381873A074EBB58bA80319F396a97b44",
+      "tx": "0xd83ff859f4f3c9c13cc6d480f1dd855347bc99962d99a40ddf8f6e45c1b69620",
+      "explorer": "https://sepolia.basescan.org/address/0xe43EA190381873A074EBB58bA80319F396a97b44",
+      "txExplorer": "https://sepolia.basescan.org/tx/0xd83ff859f4f3c9c13cc6d480f1dd855347bc99962d99a40ddf8f6e45c1b69620",
+      "sourcify": "exact_match",
       "fundedWith": "0.02 ETH"
+    },
+    "FeeExperimentRouter": {
+      "address": "0xFf5919b0C31E21C17Db0e2A62aB31F2adaD7D576",
+      "tx": "0x9b71b464abfaa0dec8c723765fbb7c0f8ca7ab823023554eb3a4bccec8b949f3",
+      "explorer": "https://sepolia.basescan.org/address/0xFf5919b0C31E21C17Db0e2A62aB31F2adaD7D576",
+      "txExplorer": "https://sepolia.basescan.org/tx/0x9b71b464abfaa0dec8c723765fbb7c0f8ca7ab823023554eb3a4bccec8b949f3",
+      "sourcify": "exact_match",
+      "feeTiers": {
+        "1": [
+          30,
+          10
+        ],
+        "2": [
+          30,
+          10
+        ]
+      }
     }
   },
   "wiring": {
     "setGuard": {
-      "tx": "0x2f26e75cdc91d34bb3eef31aa9558d86dd98586a487e5a9feb67e72b5e64dc45",
-      "block": 66146851,
-      "explorer": "https://sepolia.basescan.org/tx/0x2f26e75cdc91d34bb3eef31aa9558d86dd98586a487e5a9feb67e72b5e64dc45"
+      "label": "setGuard",
+      "chain": "Base Sepolia",
+      "tx": "0xcd6afadb6bc7e0f0a216687250192dc965fc7ac3b042793a4bf31eb7d8796405",
+      "explorer": "https://sepolia.basescan.org/tx/0xcd6afadb6bc7e0f0a216687250192dc965fc7ac3b042793a4bf31eb7d8796405"
     },
     "setDestination": {
-      "tx": "0x8088c01bd3883fd80b2b4d9eac0452c7c9cadc565f652fa5bf08da1756a53ae6",
-      "block": 9716230,
-      "explorer": "https://lasna.reactscan.net/tx/0x8088c01bd3883fd80b2b4d9eac0452c7c9cadc565f652fa5bf08da1756a53ae6"
+      "label": "setDestination",
+      "chain": "Reactive Lasna",
+      "tx": "0xc7efbe093ed46ae569eb68fc5ae2f98a15b65fff064e7318e66adcd909965175",
+      "explorer": "https://lasna.reactscan.net/tx/0xc7efbe093ed46ae569eb68fc5ae2f98a15b65fff064e7318e66adcd909965175"
     },
     "watch": {
-      "tx": "0x41e3151938ffbc6b7e854747d57823d8602228c9695d472b3a424f64a5030609",
-      "block": 9716232,
-      "explorer": "https://lasna.reactscan.net/tx/0x41e3151938ffbc6b7e854747d57823d8602228c9695d472b3a424f64a5030609"
-    },
-    "faucet": {
-      "tx": "0x99e215475713fa0d69d181eebacc49bcb37cbcc039f0b638fb135def8e897e77",
-      "amountEth": "0.1",
-      "receivedLReact": "10",
-      "explorer": "https://sepolia.basescan.org/tx/0x99e215475713fa0d69d181eebacc49bcb37cbcc039f0b638fb135def8e897e77",
-      "contract": "0x2afaFD298b23b62760711756088F75B7409f5967"
+      "label": "watch (3 subscriptions)",
+      "chain": "Reactive Lasna",
+      "tx": "0x0195f9d10b91908b6b264242801bd94dd6df730065f5be5c5d4e2e79c410722d",
+      "explorer": "https://lasna.reactscan.net/tx/0x0195f9d10b91908b6b264242801bd94dd6df730065f5be5c5d4e2e79c410722d"
     }
   },
   "demo": {
-    "experimentId": 1,
-    "weightsBps": [
-      5000,
-      5000
+    "experiments": [
+      1,
+      2
     ],
-    "minSamples": 10,
-    "sigLevel": 2,
-    "sigLabel": "p < 0.001",
-    "fallbackArm": 0,
-    "openTx": "0x60664dbd4d6b816379d31ba87534c21cb9f05ced75f9985fbb8cc0b7521aed5a",
-    "openExplorer": "https://sepolia.basescan.org/tx/0x60664dbd4d6b816379d31ba87534c21cb9f05ced75f9985fbb8cc0b7521aed5a",
-    "openBlock": 66147115,
-    "lasnaTrackedTx": "0xc9f337212bf8c3bc8bd97df5b9ee8b579904b72d2d3abe1b026529558a3de122",
-    "lasnaTrackedExplorer": "https://lasna.reactscan.net/tx/0xc9f337212bf8c3bc8bd97df5b9ee8b579904b72d2d3abe1b026529558a3de122",
-    "lasnaTrackedBlock": 9716260,
-    "balancedAssignmentTxs": [
+    "minSamples": 20,
+    "sigLabel": "p < 0.001 (family-wise, alpha spending)",
+    "feeBps": [
+      30,
+      10
+    ],
+    "unauthorizedCheck": "eth_call assign() from a non-reporter reverts NotReporter() (0xe5ce9c09)",
+    "steps": [
       {
-        "tx": "0x2d4f1698cb133c7091d7a80dad9f8bb9dfe4e35d549939e15b8b0e4c1997d1eb",
-        "explorer": "https://sepolia.basescan.org/tx/0x2d4f1698cb133c7091d7a80dad9f8bb9dfe4e35d549939e15b8b0e4c1997d1eb"
+        "label": "Open experiments #1, #2",
+        "chain": "Base Sepolia",
+        "tx": "0xa60b91ac4fd9ce43e509eaa886a85a87daeab8f3cc0a16a02d92c4cffe58f588",
+        "explorer": "https://sepolia.basescan.org/tx/0xa60b91ac4fd9ce43e509eaa886a85a87daeab8f3cc0a16a02d92c4cffe58f588",
+        "note": "#1: 50/50 · minSamples 20 · p<0.001 · fallback arm 0 (#2 opened in 0xf2aab7b3…)"
       },
       {
-        "tx": "0x0441176fdcc306093c0014bbe64ee736976a4be17f64139ee7e2559af839dd59",
-        "explorer": "https://sepolia.basescan.org/tx/0x0441176fdcc306093c0014bbe64ee736976a4be17f64139ee7e2559af839dd59"
+        "label": "Router fee tiers #1",
+        "chain": "Base Sepolia",
+        "tx": "0xe5ef7df78fa9467250eaa22129644be049c5dedcf1cc9030e361816d9471a8dd",
+        "explorer": "https://sepolia.basescan.org/tx/0xe5ef7df78fa9467250eaa22129644be049c5dedcf1cc9030e361816d9471a8dd",
+        "note": "configure(1, [30, 10])"
       },
       {
-        "tx": "0xe7d380267efb5c6b0267744097d137306e05c6c3d84239c80e04e1439d3166f0",
-        "explorer": "https://sepolia.basescan.org/tx/0xe7d380267efb5c6b0267744097d137306e05c6c3d84239c80e04e1439d3166f0"
+        "label": "Lasna tracks #1",
+        "chain": "Reactive Lasna",
+        "tx": "0x7e764a38f18147a27b174abe5df8a8ae75a0ff47afa07703abd2493638c75dfa",
+        "explorer": "https://lasna.reactscan.net/tx/0x7e764a38f18147a27b174abe5df8a8ae75a0ff47afa07703abd2493638c75dfa",
+        "note": "ExperimentTracked"
       },
       {
-        "tx": "0x95ff26165be488a0e96e4c3b63593159f0436e099dce085b1554317459191128",
-        "explorer": "https://sepolia.basescan.org/tx/0x95ff26165be488a0e96e4c3b63593159f0436e099dce085b1554317459191128"
+        "label": "Authorize reporter",
+        "chain": "Base Sepolia",
+        "tx": "0x6275b143f3b40baffbd3931c9f1f7dc3c528246922d2ec730057f0154b845843",
+        "explorer": "https://sepolia.basescan.org/tx/0x6275b143f3b40baffbd3931c9f1f7dc3c528246922d2ec730057f0154b845843",
+        "note": "setReporter(0x7b1a71d8…, true)"
       },
       {
-        "tx": "0xb08ecbce449c67bd1ad7484e4b6d1b58e29d8f4219fc232031f0d370947084cf",
-        "explorer": "https://sepolia.basescan.org/tx/0xb08ecbce449c67bd1ad7484e4b6d1b58e29d8f4219fc232031f0d370947084cf"
+        "label": "Route before freeze",
+        "chain": "Base Sepolia",
+        "tx": "0x009de5e9441ee6fe0791f46ffb9cfa23335c5f7da248e37d94830744c0361594",
+        "explorer": "https://sepolia.basescan.org/tx/0x009de5e9441ee6fe0791f46ffb9cfa23335c5f7da248e37d94830744c0361594",
+        "note": "Routed(1, preferred 1, served 1, 10 bps, fallback false)"
       },
       {
-        "tx": "0x78850d969f1b707050bb4f4a9e1a353e128ba3da1f5e2152df229e7293fdcec4",
-        "explorer": "https://sepolia.basescan.org/tx/0x78850d969f1b707050bb4f4a9e1a353e128ba3da1f5e2152df229e7293fdcec4"
+        "label": "Skewed batch #1 (reporter)",
+        "chain": "Base Sepolia",
+        "tx": "0xdd3341a8793b3a0b11b80863ab00d810a883dacd0ab59a8e616c8e423cd77c7b",
+        "explorer": "https://sepolia.basescan.org/tx/0xdd3341a8793b3a0b11b80863ab00d810a883dacd0ab59a8e616c8e423cd77c7b",
+        "note": "20 unique subjects → 18 / 2"
       },
       {
-        "tx": "0xcb7360684932cc17eae314a56311dc8853d2ec52ab13115816c20f0705165fa0",
-        "explorer": "https://sepolia.basescan.org/tx/0xcb7360684932cc17eae314a56311dc8853d2ec52ab13115816c20f0705165fa0"
+        "label": "Healthy batch #2 (reporter)",
+        "chain": "Base Sepolia",
+        "tx": "0xbd11c0ad34a152678748795c08d5b74c9ff1036752dc1922bd90d690eab8dff3",
+        "explorer": "https://sepolia.basescan.org/tx/0xbd11c0ad34a152678748795c08d5b74c9ff1036752dc1922bd90d690eab8dff3",
+        "note": "20 unique subjects → 10 / 10"
       },
       {
-        "tx": "0x0330e63a2eb455a37e1463be1cf96d84d57e8a260e3c0cadf4a975c2b3b37699",
-        "explorer": "https://sepolia.basescan.org/tx/0x0330e63a2eb455a37e1463be1cf96d84d57e8a260e3c0cadf4a975c2b3b37699"
+        "label": "Checkpoint j=0 rejects → FreezeRequested",
+        "chain": "Reactive Lasna",
+        "tx": "0x58f2a1b355b261ce90f4ddd466b1ccc7a4822a86c4f1e04202e271130ba178d3",
+        "explorer": "https://lasna.reactscan.net/tx/0x58f2a1b355b261ce90f4ddd466b1ccc7a4822a86c4f1e04202e271130ba178d3",
+        "note": "N=20 · χ²=12.800000 ≥ 12.115666+2 · callback requested"
       },
       {
-        "tx": "0xacd6a1c3721c8a0282c4f259834c8514fd9ca98209e6192d741704a891094a59",
-        "explorer": "https://sepolia.basescan.org/tx/0xacd6a1c3721c8a0282c4f259834c8514fd9ca98209e6192d741704a891094a59"
+        "label": "Destination callback (freeze)",
+        "chain": "Base Sepolia",
+        "tx": "0x3ba70132f259e9eb3ee100efc6f37d269b01216d5e546fc7e605cc9b9ad30f12",
+        "explorer": "https://sepolia.basescan.org/tx/0x3ba70132f259e9eb3ee100efc6f37d269b01216d5e546fc7e605cc9b9ad30f12",
+        "note": "guard + origin ExperimentFrozen"
       },
       {
-        "tx": "0x1ebfc564fdda0f05da9a10ef29728d457cce82a27b5ffdad89d847dbbd32bd83",
-        "explorer": "https://sepolia.basescan.org/tx/0x1ebfc564fdda0f05da9a10ef29728d457cce82a27b5ffdad89d847dbbd32bd83"
+        "label": "FreezeConfirmed on Lasna",
+        "chain": "Reactive Lasna",
+        "tx": "0x7c578581a36a9128e1cd0f781259090d86f0e8991482bcd53750add1cebcd31e",
+        "explorer": "https://lasna.reactscan.net/tx/0x7c578581a36a9128e1cd0f781259090d86f0e8991482bcd53750add1cebcd31e",
+        "note": "origin ExperimentFrozen observed · 1 attempt"
+      },
+      {
+        "label": "Healthy #2 passes checkpoint",
+        "chain": "Reactive Lasna",
+        "tx": "0x62306151b19a047dc57a57a4357a0553be058d87d7ce349aaf14444b7bb4a744",
+        "explorer": "https://lasna.reactscan.net/tx/0x62306151b19a047dc57a57a4357a0553be058d87d7ce349aaf14444b7bb4a744",
+        "note": "N=20 · χ²=0 · stays Monitoring"
+      },
+      {
+        "label": "Route after freeze",
+        "chain": "Base Sepolia",
+        "tx": "0xeef4605c7a9f3d633d2e57d23ec46c99ae52cbfd4c3caf0645440dc670f2b907",
+        "explorer": "https://sepolia.basescan.org/tx/0xeef4605c7a9f3d633d2e57d23ec46c99ae52cbfd4c3caf0645440dc670f2b907",
+        "note": "Routed(1, preferred 1, served 0, 30 bps, fallback true)"
       }
     ],
-    "missingHalfAssignmentTxs": [
-      {
-        "tx": "0xd874b38ac02ecc11fb45aa06b30ccaba233dd04abe284ef30c507515a4ba3870",
-        "explorer": "https://sepolia.basescan.org/tx/0xd874b38ac02ecc11fb45aa06b30ccaba233dd04abe284ef30c507515a4ba3870"
-      },
-      {
-        "tx": "0x634403ad2539b35d39cf3321134f12fbbec6041429a739e691c3fc4d0be5fc9d",
-        "explorer": "https://sepolia.basescan.org/tx/0x634403ad2539b35d39cf3321134f12fbbec6041429a739e691c3fc4d0be5fc9d"
-      },
-      {
-        "tx": "0xf59de5ee4ba08db6fb43f21cae0fa3613b08ed5343a82644803b851e38c5db20",
-        "explorer": "https://sepolia.basescan.org/tx/0xf59de5ee4ba08db6fb43f21cae0fa3613b08ed5343a82644803b851e38c5db20"
-      },
-      {
-        "tx": "0x3e5ad9e55f2a3a92bae366c3b5ef8a2f5303effec00c48c6488828f97b4892a2",
-        "explorer": "https://sepolia.basescan.org/tx/0x3e5ad9e55f2a3a92bae366c3b5ef8a2f5303effec00c48c6488828f97b4892a2"
-      },
-      {
-        "tx": "0x9a601edb72889ae7e47f4ae4df6d835c4f6dc11ab54436505f737598054c9978",
-        "explorer": "https://sepolia.basescan.org/tx/0x9a601edb72889ae7e47f4ae4df6d835c4f6dc11ab54436505f737598054c9978"
-      },
-      {
-        "tx": "0xf870cfc12bc6e1c7518127ed35aa1f0e5133bf60dd14a829b2b05fbe10f174cf",
-        "explorer": "https://sepolia.basescan.org/tx/0xf870cfc12bc6e1c7518127ed35aa1f0e5133bf60dd14a829b2b05fbe10f174cf"
-      },
-      {
-        "tx": "0xdfe26702df2f0b435c1625ae1e21847a74fc0a01444301b83aee83cf55122794",
-        "explorer": "https://sepolia.basescan.org/tx/0xdfe26702df2f0b435c1625ae1e21847a74fc0a01444301b83aee83cf55122794"
-      },
-      {
-        "tx": "0x5e2f81ad8a75ae8a10eda8c4f3b9b772f980148400dbddf50ca6b83fef7d5d9a",
-        "explorer": "https://sepolia.basescan.org/tx/0x5e2f81ad8a75ae8a10eda8c4f3b9b772f980148400dbddf50ca6b83fef7d5d9a"
-      },
-      {
-        "tx": "0xcd6fe229150fa14ff94420ddc8b3b8366f69c1e0638c7f3c9b57b8b456aaa124",
-        "explorer": "https://sepolia.basescan.org/tx/0xcd6fe229150fa14ff94420ddc8b3b8366f69c1e0638c7f3c9b57b8b456aaa124"
-      },
-      {
-        "tx": "0xd91553e72357362f4b0fb37e9c38cadfe49b5237d2789c67b10cc82433b02ee7",
-        "explorer": "https://sepolia.basescan.org/tx/0xd91553e72357362f4b0fb37e9c38cadfe49b5237d2789c67b10cc82433b02ee7"
-      },
-      {
-        "tx": "0x6d875b570d6a745a1b50f2efc92ec5bc964e829ef198e20114f441b642e8fa00",
-        "explorer": "https://sepolia.basescan.org/tx/0x6d875b570d6a745a1b50f2efc92ec5bc964e829ef198e20114f441b642e8fa00"
-      },
-      {
-        "tx": "0xf10abb568dcb3faa5f0a63de3047469b5e21c1abffc361a26cc4de97f9c7571c",
-        "explorer": "https://sepolia.basescan.org/tx/0xf10abb568dcb3faa5f0a63de3047469b5e21c1abffc361a26cc4de97f9c7571c"
-      },
-      {
-        "tx": "0xa248000198029d5a31952bf7ba88e0bd0a119150c594dad3149b8a6ecce42382",
-        "explorer": "https://sepolia.basescan.org/tx/0xa248000198029d5a31952bf7ba88e0bd0a119150c594dad3149b8a6ecce42382"
-      },
-      {
-        "tx": "0xc5ccd69e1baa9fb27809595d6c75c4708cbd4c1a1ad9daba94cb77ebe95b3b1d",
-        "explorer": "https://sepolia.basescan.org/tx/0xc5ccd69e1baa9fb27809595d6c75c4708cbd4c1a1ad9daba94cb77ebe95b3b1d"
-      },
-      {
-        "tx": "0xbd57d56e662d2ebefd33d4d815d40c7979408d04307fa6355d228c57dcb42676",
-        "explorer": "https://sepolia.basescan.org/tx/0xbd57d56e662d2ebefd33d4d815d40c7979408d04307fa6355d228c57dcb42676"
-      },
-      {
-        "tx": "0x6c6d0bf87d5d264be9cd39945f73c5cc76e07046068974163fc9326c1465d772",
-        "explorer": "https://sepolia.basescan.org/tx/0x6c6d0bf87d5d264be9cd39945f73c5cc76e07046068974163fc9326c1465d772"
-      },
-      {
-        "tx": "0x7a206d039e875ea0a4c9a9655ec429ae0785d7256e007b82f3174da309e1669d",
-        "explorer": "https://sepolia.basescan.org/tx/0x7a206d039e875ea0a4c9a9655ec429ae0785d7256e007b82f3174da309e1669d"
-      },
-      {
-        "tx": "0x3fb6379b30a6c03cace3e35fa178916d61b8b5e5dbb90a247345b6476ffca29e",
-        "explorer": "https://sepolia.basescan.org/tx/0x3fb6379b30a6c03cace3e35fa178916d61b8b5e5dbb90a247345b6476ffca29e"
-      }
-    ],
-    "afterBalanced": {
-      "total": 10,
-      "counts": [
-        5,
-        5
-      ],
-      "chi2e6": 0,
-      "frozen": false
-    },
-    "crossing": {
-      "total": 28,
-      "counts": [
-        23,
-        5
-      ],
-      "chi2e6": 11571428,
-      "chi2": 11.571428,
-      "thresholdE6": 10828000,
-      "pApprox": "9.4e-4",
-      "note": "After a 10-sample 50/50 warmup, 18 extra arm-0 assignments. At N=27 \u03c7\u00b2=10.703704 (still below 10.828); at N=28 \u03c7\u00b2=11.571428 the reactive contract emitted MissingHalfDetected + FreezeRequested and requested the destination callback."
-    },
-    "reactCrossingTx": "0x54cb39da420d294ba92998e76dca934e00380a0d23ea44f3b5396e8488dcfc42",
-    "reactCrossingExplorer": "https://lasna.reactscan.net/tx/0x54cb39da420d294ba92998e76dca934e00380a0d23ea44f3b5396e8488dcfc42",
-    "reactCrossingBlock": 9716327,
-    "callbackTx": "0x153c59acffc9f5054c7c9775ff2dc5075774a0f9223d8bb993091e74a443105a",
-    "callbackExplorer": "https://sepolia.basescan.org/tx/0x153c59acffc9f5054c7c9775ff2dc5075774a0f9223d8bb993091e74a443105a",
-    "callbackBlock": 66147483,
-    "callbackTo": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
-    "callbackSubmitter": "0xf9F61c1d3325e2D4ABB55DD9e0db84f7A0d914b0",
-    "frozenAt": "2026-12-01T19:56:05+01:00",
-    "onChainReads": {
-      "origin.isFrozen": true,
-      "guard.isFrozen": true,
-      "guard.route(1, preferredArm=1)": {
-        "arm": 0,
-        "frozen": true
-      },
-      "chi2e6": 11571428,
-      "total": 28,
-      "counts": [
-        23,
-        5
+    "snapshot": {
+      "capturedAt": "2026-12-01T21:02:51+01:00",
+      "experiments": [
+        {
+          "id": 1,
+          "originFrozen": true,
+          "guardFrozen": true,
+          "counts": [
+            18,
+            2
+          ],
+          "total": 20,
+          "chi2e6": "12800000",
+          "reactiveStatus": "FreezeConfirmed",
+          "freezeAttempts": 1,
+          "routeArm": 0,
+          "quoteFeeBps": 30,
+          "fallbackActive": true
+        },
+        {
+          "id": 2,
+          "originFrozen": false,
+          "guardFrozen": false,
+          "counts": [
+            10,
+            10
+          ],
+          "total": 20,
+          "chi2e6": "0",
+          "reactiveStatus": "Monitoring",
+          "freezeAttempts": 0,
+          "routeArm": 1,
+          "quoteFeeBps": 10,
+          "fallbackActive": false
+        }
       ]
     }
   },
-  "balancesAfterLoop": {
-    "walletBaseSepoliaEth": "0.879850300398288128",
-    "walletLasnaLReact": "8.837996899998379969",
-    "reactiveLReact": "0.588502100000000000",
-    "guardBaseSepoliaEth": "0.019998751392200000",
-    "systemDebt": "0",
-    "proxyDebt": "0"
-  },
-  "verification": {
-    "sourcify": {
-      "status": "exact_match",
-      "ExperimentOrigin": {
-        "chainId": 84532,
-        "address": "0xe4c555d7932EDdb9b313c280324528D374Eb817E",
-        "match": "exact_match",
-        "verifiedAt": "2026-12-01T19:59:37+01:00",
-        "url": "https://sourcify.dev/server/v2/contract/84532/0xe4c555d7932EDdb9b313c280324528D374Eb817E"
-      },
-      "ExperimentGuardCallback": {
-        "chainId": 84532,
-        "address": "0x67fAaa3264763fC3b699d8d3BE64fEF28621c7f7",
-        "match": "exact_match",
-        "verifiedAt": "2026-12-01T19:59:56+01:00",
-        "url": "https://sourcify.dev/server/v2/contract/84532/0x67fAaa3264763fC3b699d8d3BE64fEF28621c7f7"
-      },
-      "MissingHalfReactive": {
-        "chainId": 5318007,
-        "address": "0x659F3dB5693047BA82a6321b9f47a5E033B7FbE9",
-        "match": "exact_match",
-        "verifiedAt": "2026-12-01T19:59:58+01:00",
-        "url": "https://sourcify.dev/server/v2/contract/5318007/0x659F3dB5693047BA82a6321b9f47a5E033B7FbE9"
-      }
-    }
+  "previousDeployment": {
+    "note": "v1 (superseded): naive per-assignment peeking, no reporter auth",
+    "ExperimentOrigin": "0xe4c555d7932EDdb9b313c280324528D374Eb817E",
+    "MissingHalfReactive": "0x659F3dB5693047BA82a6321b9f47a5E033B7FbE9",
+    "ExperimentGuardCallback": "0x67fAaa3264763fC3b699d8d3BE64fEF28621c7f7"
   }
 }

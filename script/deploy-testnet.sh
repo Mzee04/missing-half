@@ -32,9 +32,9 @@ Official faucet: send Base Sepolia ETH to 0x2afaFD298b23b62760711756088F75B7409f
 Steps this script would run with --go:
   1. forge script script/Deploy.s.sol:DeployOrigin            --rpc-url \$BASE_SEPOLIA_RPC --broadcast
   2. forge script script/Deploy.s.sol:DeployReactive          --rpc-url \$LASNA_RPC --broadcast
-  3. forge script script/Deploy.s.sol:DeployGuardAndWire      --rpc-url \$BASE_SEPOLIA_RPC --broadcast
+  3. forge script script/Deploy.s.sol:DeployGuardRouterAndWire --rpc-url \$BASE_SEPOLIA_RPC --broadcast
   4. forge script script/Deploy.s.sol:WatchAndSetDestination  --rpc-url \$LASNA_RPC --broadcast
-  5. forge script script/Deploy.s.sol:OpenDemoExperiment      --rpc-url \$BASE_SEPOLIA_RPC --broadcast
+  5. forge script script/Deploy.s.sol:OpenDemoExperiments     --rpc-url \$BASE_SEPOLIA_RPC --broadcast
 
 Addresses are printed to stdout; paste them back into .env between steps
 (or export them in this shell). If a Lasna constructor/script simulation
