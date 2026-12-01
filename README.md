@@ -6,6 +6,10 @@ A set-it-and-forget-it contract: a protocol registers an experiment split (50/50
 
 No off-chain bots. No cron. No keepers.
 
+**Live demo:** [https://missing-half.vercel.app](https://missing-half.vercel.app)  
+**Source:** [https://github.com/Mzee04/missing-half](https://github.com/Mzee04/missing-half)
+
+
 Built for the [Reactive Omni Buildathon](https://dorahacks.io/hackathon/reactive-omni-buildathon), track **Set It and Forget It**. Deadline: **Sat 5 Dec 2026, 9:00 PM WAT** (20:00 UTC).
 
 
@@ -157,6 +161,16 @@ web/                                         React + Vite + TypeScript dashboard
 
 ---
 
+## Clone
+
+```bash
+git clone --recurse-submodules https://github.com/Mzee04/missing-half.git
+cd missing-half
+# or: git clone ... && git submodule update --init --recursive
+export PATH="$HOME/.foundry/bin:$PATH"
+forge test
+```
+
 ## Tests
 
 ```bash
@@ -179,11 +193,13 @@ SYSTEM (`0x8888…8888`) and the Base Sepolia callback proxy are etched with moc
 
 ## Dashboard
 
+The production dashboard is live at **[https://missing-half.vercel.app](https://missing-half.vercel.app)** (public, no Vercel auth wall). It shows the architecture, the interactive simulator, Foundry results, and the verified Base Sepolia + Lasna contract addresses and transaction links.
+
 ```bash
 cd web
 npm install
 npm run dev      # local
-npm run build    # production bundle (verified clean)
+npm run build    # production bundle
 ```
 
 The UI lets a judge inspect the origin → `react()` → callback architecture, run a live "Missing Half" simulator (healthy stream vs. broken cohort, live χ², p-value gauge, the exact assignment where the callback fires), and view Foundry results plus (once deployed) contract addresses and transaction links.
