@@ -15,3 +15,4 @@ web/.vercel
 # OS
 .DS_Store
 .reporter-wallet.json
+video-build/

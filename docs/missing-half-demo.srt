@@ -1,0 +1,256 @@
+1
+00:00:00,000 --> 00:00:03,270
+Silent sample ratio mismatch quietly corrupts A B
+
+2
+00:00:03,280 --> 00:00:03,920
+experiments.
+
+3
+00:00:04,680 --> 00:00:05,800
+A cohort goes missing,
+
+4
+00:00:06,260 --> 00:00:09,100
+a split planned as fifty fifty becomes ninety ten,
+
+5
+00:00:09,380 --> 00:00:11,160
+and every result built on it is wrong.
+
+6
+00:00:11,760 --> 00:00:12,780
+Polling bots are slow,
+
+7
+00:00:13,180 --> 00:00:15,330
+or they peek after every sample and false alarm
+
+8
+00:00:15,340 --> 00:00:15,980
+constantly.
+
+9
+00:00:16,800 --> 00:00:19,110
+Checking a fair test just ten times fires a false
+
+10
+00:00:19,120 --> 00:00:21,480
+alarm almost thirty percent of the time.
+
+11
+00:00:22,000 --> 00:00:24,710
+Missing Half is an on-chain guard that stops a
+
+12
+00:00:24,720 --> 00:00:26,280
+broken experiment by itself.
+
+13
+00:00:26,920 --> 00:00:28,360
+No bots, no cron jobs,
+
+14
+00:00:28,800 --> 00:00:29,560
+no keepers.
+
+15
+00:00:30,120 --> 00:00:30,850
+Here is the loop.
+
+16
+00:00:30,860 --> 00:00:34,350
+ExperimentOrigin on Base Sepolia accepts assignments
+
+17
+00:00:34,360 --> 00:00:36,100
+only from authorized reporters,
+
+18
+00:00:36,620 --> 00:00:38,660
+and rejects any subject counted twice.
+
+19
+00:00:39,420 --> 00:00:41,820
+Each assignment emits a log with a sequence number.
+
+20
+00:00:42,368 --> 00:00:45,108
+MissingHalfReactive on Lasna reads those logs,
+
+21
+00:00:45,488 --> 00:00:47,668
+and tests the split only at geometric checkpoints:
+
+22
+00:00:48,428 --> 00:00:49,628
+twenty samples, forty,
+
+23
+00:00:50,048 --> 00:00:51,588
+eighty, doubling each time.
+
+24
+00:00:52,148 --> 00:00:54,368
+Every checkpoint spends a shrinking slice of alpha,
+
+25
+00:00:54,768 --> 00:00:57,358
+so the total false alarm rate always stays below
+
+26
+00:00:57,368 --> 00:00:57,828
+alpha.
+
+27
+00:00:58,480 --> 00:01:00,590
+On a mismatch it moves from Monitoring to
+
+28
+00:01:00,600 --> 00:01:03,000
+FreezeRequested and sends a cross-chain callback.
+
+29
+00:01:04,060 --> 00:01:06,100
+ExperimentGuardCallback freezes the experiment,
+
+30
+00:01:06,580 --> 00:01:08,320
+the origin emits ExperimentFrozen,
+
+31
+00:01:08,840 --> 00:01:10,620
+and Lasna moves to FreezeConfirmed.
+
+32
+00:01:11,080 --> 00:01:12,460
+If a callback ever fails,
+
+33
+00:01:12,680 --> 00:01:14,380
+it retries a bounded number of times.
+
+34
+00:01:15,096 --> 00:01:17,866
+Finally, FeeExperimentRouter asks the guard which
+
+35
+00:01:17,876 --> 00:01:18,696
+arm is safe.
+
+36
+00:01:19,236 --> 00:01:21,586
+After a freeze it serves the thirty basis point
+
+37
+00:01:21,596 --> 00:01:23,456
+fallback, without reverting.
+
+38
+00:01:23,912 --> 00:01:26,312
+Now the live proof, on the production dashboard.
+
+39
+00:01:27,032 --> 00:01:29,562
+The live monitor reads Base Sepolia and Lasna
+
+40
+00:01:29,572 --> 00:01:31,892
+directly over public RPCs.
+
+41
+00:01:32,072 --> 00:01:33,022
+Experiment one has frozen:
+
+42
+00:01:33,032 --> 00:01:36,782
+eighteen to two, chi-square twelve point eight,
+
+43
+00:01:36,792 --> 00:01:38,342
+status FreezeConfirmed.
+
+44
+00:01:38,352 --> 00:01:40,702
+The router quote switched from ten basis points to
+
+45
+00:01:40,712 --> 00:01:42,532
+the thirty basis point fallback.
+
+46
+00:01:43,012 --> 00:01:44,122
+Experiment two is healthy,
+
+47
+00:01:44,132 --> 00:01:46,652
+ten to ten, and stays in Monitoring.
+
+48
+00:01:47,368 --> 00:01:50,198
+The simulator runs the same exact big integer math
+
+49
+00:01:50,208 --> 00:01:51,148
+as the contracts.
+
+50
+00:01:51,908 --> 00:01:54,118
+A seeded random healthy stream holds through every
+
+51
+00:01:54,128 --> 00:01:54,588
+checkpoint.
+
+52
+00:01:55,308 --> 00:01:57,828
+Break a cohort, and the lifecycle plays out:
+
+53
+00:01:58,168 --> 00:02:00,348
+Mismatch Detected, Callback Pending,
+
+54
+00:02:00,808 --> 00:02:03,272
+Freeze Confirmed, Consumer Auto-Routed.
+
+55
+00:02:03,312 --> 00:02:06,402
+Every contract is verified on Sourcify with an exact
+
+56
+00:02:06,412 --> 00:02:07,032
+match.
+
+57
+00:02:07,672 --> 00:02:10,232
+Transactions are on Basescan and Reactscan.
+
+58
+00:02:10,712 --> 00:02:13,442
+Sixty five Foundry tests and thirty one Vitest tests
+
+59
+00:02:13,452 --> 00:02:15,352
+pass, and CI is green.
+
+60
+00:02:15,832 --> 00:02:18,522
+A seeded Monte Carlo shows twenty one false alarms
+
+61
+00:02:18,532 --> 00:02:20,002
+in a thousand healthy streams,
+
+62
+00:02:20,012 --> 00:02:23,464
+against two hundred eighty nine for naive peeking.
+
+63
+00:02:23,504 --> 00:02:24,276
+Missing Half.
+
+64
+00:02:24,286 --> 00:02:27,864
+Set it, forget it, and the experiment stops itself.
+

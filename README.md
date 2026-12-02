@@ -248,7 +248,7 @@ Paste each printed address into `.env` between steps. Lasna lREACT comes from th
 - [x] Full-loop transaction hashes: origin event → Lasna `react()` → destination callback → `FreezeConfirmed` → consumer fallback
 - [x] CI: Foundry and Vitest tests plus the web build ([workflow](.github/workflows/ci.yml))
 - [x] Live dashboard with on-chain reads
-- [ ] Demo video under 3 minutes (not recorded yet)
+- [x] Demo video under 3 minutes (2:29, 1080p, burned-in captions): [`docs/missing-half-demo.mp4`](docs/missing-half-demo.mp4), captions in [`docs/missing-half-demo.srt`](docs/missing-half-demo.srt)
 - [x] README (this file)
 
 SIAF judging weights Execution, Integration, Usefulness and Craft at 25% each. A submission without a real origin → `react()` → callback loop is not scored further. Lasna is accepted for this track.
